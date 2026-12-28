@@ -1,1 +1,33 @@
-Release notes will appear here when the first update is available.
+# POCO F5 / Redmi Note 12 Turbo
+
+## Charging
+- Choose Standard, Fast or Turbo in Settings > Battery > Wired charging mode. The page shows which speeds your charger supports.
+- Pause charging while plugged in with the experimental Bypass charging tile. Heavy use can still drain the battery.
+- Corrected battery charge readings and the estimated time to a full charge.
+
+## Dolby Atmos
+- Retuned the speakers and extended Dolby processing to ringtones, alarms and notifications.
+- Save different profiles for the speaker, wired headphones and Bluetooth devices. Set a default profile for games.
+- Import AutoEQ presets, compare two EQ curves and adjust bands directly on the graph.
+- Undo or redo up to 20 edits and reset individual bands.
+- Improved control visibility in the pitch-black theme and fixed a Dolby service crash at startup.
+
+## Display and controls
+- Increased the idle delay from 1.1 to 1.8 seconds to reduce brief drops from 120 Hz to 60 Hz between taps.
+- Adjusted status bar spacing around the front camera.
+- Switched to an open-source fingerprint service and improved double-tap detection on the side sensor.
+- Updated brightness control for both flashlight LEDs and added a fallback if a change fails.
+
+## Audio and connectivity
+- Automatic aptX Adaptive profile changes now stay at 48 kHz.
+- Moved LHDCv5 playback to the phone’s audio processor on compatible headsets.
+- Added IMS registration details to SIM status and corrected NFC startup on supported models.
+
+## Kernel and drivers
+- Updated the kernel from 5.10.272 to 5.10.276 and the Adreno graphics driver to V@0863.1.
+- Removed built-in KernelSU.
+- Updated CPU scheduling and fixed issues in the camera, video and Wi-Fi drivers.
+
+## System updates
+- Introduced built-in OTA updates for signed Marble releases. GApps and vanilla builds receive separate updates.
+- Reserved space on vanilla builds for compatible GApps or microG add-ons.

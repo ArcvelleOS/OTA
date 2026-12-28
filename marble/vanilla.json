@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "branch": "vertex",
+    "device": "marble",
+    "flavor": "vanilla",
+    "type": "official",
+    "datetime": 1798530763,
+    "version": "Vertex 1.3 Official",
+    "files": [
+      {
+        "filename": "ArcvelleOS-vertex-official-marble-20261229-vanilla.zip",
+        "size": 2008527140,
+        "sha256": "afcbb11cddfe6ef6b2737bde7805c62d5d2296340572e6226cf96eb37ef7e027",
+        "os_sdk_level": 37,
+        "os_patch_level": "2027-01-05",
+        "url": "https://downloads.sourceforge.net/project/arcvelleos/vertex/marble/vanilla/ArcvelleOS-vertex-official-marble-20261229-vanilla.zip"
+      }
+    ]
+  }
+]
