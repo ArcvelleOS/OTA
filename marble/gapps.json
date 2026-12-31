@@ -4,16 +4,16 @@
     "device": "marble",
     "flavor": "gapps",
     "type": "official",
-    "datetime": 1798535022,
+    "datetime": 1798663667,
     "version": "Vertex 1.3 Official",
     "files": [
       {
-        "filename": "ArcvelleOS-vertex-official-marble-20261229-gapps.zip",
-        "size": 3203514368,
-        "sha256": "2b8044fdd1d9e4c694a40db2b7164677af7ecaec1003fd2ba77242b1bf3ed74f",
+        "filename": "ArcvelleOS-vertex-official-marble-20261230-gapps.zip",
+        "size": 3220645351,
+        "sha256": "c2310d2b7d3f937ca931db0a1804c1a301a31b9edbf531906a372ff53b5d9f8a",
         "os_sdk_level": 37,
         "os_patch_level": "2027-01-05",
-        "url": "https://downloads.sourceforge.net/project/arcvelleos/vertex/marble/ArcvelleOS-vertex-official-marble-20261229-gapps.zip"
+        "url": "https://downloads.sourceforge.net/project/arcvelleos/vertex/marble/ArcvelleOS-vertex-official-marble-20261230-gapps.zip"
       }
     ]
   }
