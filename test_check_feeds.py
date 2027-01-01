@@ -91,7 +91,7 @@ class CheckFeeds(unittest.TestCase):
         self.assertEqual(list(check_feeds.report(self.root, "HEAD")), [
             "- Official: mi439 (vanilla), spes (gapps)",
             "- Added: mi439 (vanilla)",
-            "- Dropped, now Unofficial: sky (gapps), spes (vanilla)"])
+            "- Dropped, now Official only if signed with our keys: sky (gapps), spes (vanilla)"])
         # After a force push the commit before is unknown.
         self.assertEqual(len(list(check_feeds.report(self.root, "0" * 40))), 1)
 

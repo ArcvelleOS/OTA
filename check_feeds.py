@@ -94,7 +94,7 @@ def report(root, base=None):
     now, before = official(root), official(root, base) if base else None
     lists = {"Official": now}
     if before is not None:
-        lists |= {"Added": now - before, "Dropped, now Unofficial": before - now}
+        lists |= {"Added": now - before, "Dropped, now Official only if signed with our keys": before - now}
     for title, builds in lists.items():
         yield f"- {title}: {', '.join(sorted(builds)) or 'none'}"
 
