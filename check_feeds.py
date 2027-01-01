@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Checks the feeds and release notes of every device with the rules of the Updater app.
+"""Lists the official devices, and checks every feed and release note with the rules of the
+Updater app.
 
 A mistake in a feed does not show an error on the phone, the update just never appears.
 """
@@ -74,6 +75,30 @@ def previous(root, path, base):
         return None
 
 
+def official(root, commit=None):
+    """Builds that phones show as Official, as "device (flavor)". None for an unknown commit."""
+    if commit is None:
+        paths = [path.relative_to(root).as_posix() for path in root.glob("*/*.json")]
+    else:
+        result = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", commit],
+                                capture_output=True, text=True, check=False)
+        if result.returncode:
+            return None
+        paths = result.stdout.splitlines()
+    found = (re.fullmatch(f"({NAME.pattern})/({'|'.join(FLAVORS)})\\.json", path) for path in paths)
+    return {f"{match[1]} ({match[2]})" for match in found if match}
+
+
+def report(root, base=None):
+    """Yields what this change does to the badge in About phone."""
+    now, before = official(root), official(root, base) if base else None
+    lists = {"Official": now}
+    if before is not None:
+        lists |= {"Added": now - before, "Dropped, now Unofficial": before - now}
+    for title, builds in lists.items():
+        yield f"- {title}: {', '.join(sorted(builds)) or 'none'}"
+
+
 def remote_size(url):
     request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ArcvelleOS-feed-check"})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -143,12 +168,14 @@ def main():
     parser.add_argument("--base", help="commit to compare release dates with")
     parser.add_argument("--offline", action="store_true", help="do not look at SourceForge")
     args = parser.parse_args()
-    errors, warnings = check(Path(__file__).resolve().parent, args.base, not args.offline)
+    root = Path(__file__).resolve().parent
+    print(*report(root, args.base), "", sep="\n")
+    errors, warnings = check(root, args.base, not args.offline)
     for warning in warnings:
-        print("warning:", warning)
+        print("- warning:", warning)
     for error in errors:
-        print("error:", error)
-    print("Feeds have problems" if errors else "Feeds are fine")
+        print("- error:", error)
+    print("\nFeeds have problems" if errors else "Feeds are fine")
     return bool(errors)
 
 

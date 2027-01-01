@@ -74,10 +74,29 @@ class CheckFeeds(unittest.TestCase):
             self.assertTrue(list(check_feeds.check_entry(good, "sky", flavor)))
         self.assertTrue(list(check_feeds.check_entry(release(), "spes", "vanilla")))
 
+    def git(self, *command):
+        subprocess.run(["git", "-C", self.root, "-c", "user.name=t", "-c", "user.email=t@t", *command],
+                       check=True, capture_output=True)
+
+    def test_every_commit_shows_added_and_dropped_devices(self):
+        self.git("init", "-q")
+        for path in ("spes/gapps.json", "spes/vanilla.json", "sky/gapps.json"):
+            self.put(path, [])
+        self.git("add", ".")
+        self.git("commit", "-qm", "x")
+        for path in ("spes/vanilla.json", "sky/gapps.json"):
+            (self.root / path).unlink()
+        self.put("mi439/vanilla.json", [])
+        self.put("mi439/other.json", [])
+        self.assertEqual(list(check_feeds.report(self.root, "HEAD")), [
+            "- Official: mi439 (vanilla), spes (gapps)",
+            "- Added: mi439 (vanilla)",
+            "- Dropped, now Unofficial: sky (gapps), spes (vanilla)"])
+        # After a force push the commit before is unknown.
+        self.assertEqual(len(list(check_feeds.report(self.root, "0" * 40))), 1)
+
     def test_dates_never_go_back(self):
-        def git(*command):
-            subprocess.run(["git", "-C", self.root, "-c", "user.name=t", "-c", "user.email=t@t", *command],
-                           check=True, capture_output=True)
+        git = self.git
         git("init", "-q")
         self.put("spes/changelog.txt", "- New")
         self.put("spes/gapps.json", [release(date=200)])

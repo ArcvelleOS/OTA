@@ -1,0 +1,21 @@
+name: Official devices
+on:
+  push:
+    branches: [vertex]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: python3 -m unittest
+      - run: python3 check_feeds.py --base "$BASE" | tee "$GITHUB_STEP_SUMMARY"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
